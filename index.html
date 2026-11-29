@@ -26,6 +26,9 @@
 <style>
 body{margin:0;background:#F5F6FA}
 a{color:#232C7A}a:hover{color:#161C55}
+
+.rv-all{display:inline-block;margin-top:6px;font-size:14px;font-weight:700;color:#232C7A;text-decoration:underline;text-underline-offset:3px}
+.rv,.sat-chart{cursor:pointer}
 </style>
 <style>html{scroll-behavior:smooth} @media (max-width:820px){body{padding-bottom:72px}} @media (min-width:821px){.sticky-cta{display:none !important}} img{max-width:100%} @media (max-width:600px){h1{font-size:32px !important} h2{font-size:24px !important}} @media (max-width:820px){header nav{display:none !important} header img{height:42px !important} header > div{padding:10px 16px !important} header a[href^="tel:"]{padding:8px 12px !important;font-size:15px}} #coupon{scroll-margin-top:8px} @media (max-width:820px){#reviews > div > div:first-of-type > figure:nth-of-type(n+4){display:none !important}.prg>div:nth-child(n+5){display:none !important}} @media (max-width:820px){.prg{display:grid !important;grid-template-columns:1fr 1fr;gap:10px !important}.prg>div{max-width:none !important}.prg>div>div{padding:10px 10px 12px !important}.prg span[style*="font-size: 26px"]{font-size:20px !important}#results .lt-row:nth-of-type(n+5){display:none}} @media (max-width:820px){body [style*="font-size: 13px"],body [style*="font-size: 14px"]{font-size:15px !important} body [style*="font-size: 15px"]{font-size:16px !important}}</style>
 <script>
@@ -411,7 +414,7 @@ footer a{display:inline-flex;align-items:center;min-height:44px;padding:0 2px}
 <div style="padding: 0 24px; display: flex; flex-direction: column; gap: 8px; text-align: center">
 <p style="margin: 0; font-size: 13px; color: #232C7A; font-weight: 700; letter-spacing: 0.16em">REVIEWS</p>
 <h2 style="margin: 0; font-size: 32px; line-height: 1.5">お客様の声</h2>
-<p class="rv-sum"><span class="rv-big">★ 5.0</span>Googleの口コミ 70件（11/26時点）</p>
+<p class="rv-sum"><span class="rv-big">★ 5.0</span>Googleの口コミ 70件（11/26時点）<br><a class="rv-all" href="https://maps.app.goo.gl/qmBYRcdpAQeCupgSA" target="_blank" rel="noopener">Googleマップで口コミをすべて見る ›</a></p>
 <div class="sat">
 <div class="sat-chart" role="img" aria-label="掲載中の口コミ44件のうち、星5つが41件（93%）、星4つが3件（7%）">
 <div class="sat-donut"><span><b><i id="sat-n">93</i><small>%</small></b>が<br>★5つ</span></div>
@@ -727,5 +730,6 @@ root.addEventListener&&root.addEventListener('click',hit);
 </nav>
 </div>
 <script>(function(){var n=new Date(Date.now()+9*36e5),h=n.getUTCHours()+n.getUTCMinutes()/60;if(h>=10&&h<19)return;var nav=document.querySelector('.sticky-cta'),t=nav&&nav.querySelector('.sc-tel'),l=nav&&nav.querySelector('.sc-line');if(!t||!l)return;nav.insertBefore(l,t);l.innerHTML='<small>LINEで</small>予約・相談';l.classList.add('sc-main');t.innerHTML='<small>お電話は</small>10時から';t.classList.add('sc-off');})();</script>
+<script>(function(){var u='https://maps.app.goo.gl/qmBYRcdpAQeCupgSA';document.querySelectorAll('.rv,.sat-chart').forEach(function(e){e.addEventListener('click',function(){try{mt('review_click',{from:e.className})}catch(x){}window.open(u,'_blank','noopener')})});var a=document.querySelector('.rv-all');if(a)a.addEventListener('click',function(){try{mt('review_click',{from:'rv-all'})}catch(x){}});})();</script>
 </body>
 </html>
