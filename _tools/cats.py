@@ -36,7 +36,7 @@ dict(slug='watch', pricefirst=['ロレックス','オメガ'], more=('動かな�
  points=[('ブランドとモデル','型番やモデルを確かめます。'),('状態','動くかどうか、ケースやガラスの傷を見ます。動かない時計も査定できます。'),('素材','金やプラチナの時計は、素材としての価値も見ます。')],
  faq=[('動かない時計でも売れますか？','はい、査定できます。修理に出す前に、そのままの状態でお持ちください。'),('保証書や箱がなくても大丈夫ですか？','はい、なくてもお買取りできます。あれば一緒にお持ちください。'),('ブランドがわからない古い時計も見てもらえますか？','はい、拝見します。金のケースなど、素材で値段がつくこともあります。')],
  results=['kaitori-rolex-daytona-wg','kaitori-rolex-gmt2-sprite','kaitori-rolex-gmt2-jubilee','kaitori-rolex-gmt-master2','kaitori-rolex-yachtmaster','kaitori-patek-annual-calendar','kaitori-lange-1-moonphase','kaitori-cartier-ballon-bleu','kaitori-vacheron-constantin-k18','kaitori-audemars-piguet-vintage','kaitori-pierce-vintage-watch','kaitori-tag-heuer-link'],
- price=['時計'], cols=['broken-watch','rolex-kaitori','omega-kaitori','tag-heuer-kaitori','grand-seiko','iwc-kaitori','denchi-gire','jidoumaki-tomaru','hoshousho-nashi','kaichu-dokei','g-shock']),
+ price=['時計'], cols=['watch-overhaul-hiyou','watch-shingan','watch-neagari','watch-hokan','watch-rekishi','broken-watch','rolex-kaitori','omega-kaitori','tag-heuer-kaitori','grand-seiko','iwc-kaitori','denchi-gire','jidoumaki-tomaru','hoshousho-nashi','kaichu-dokei','g-shock']),
 dict(slug='ihin', crumb='遺品整理・生前整理と出張買取', more=('遺品整理で、捨てる前にできること','引き出しの奥のアクセサリー、古い腕時計、記念硬貨、切手のシートなど、価値がわかりにくい物は、まとめてご相談ください。金・プラチナは壊れていても値段がつきます（<a href="/gold/">金・プラチナの買取</a>）。時計は動かなくても査定できます（<a href="/watch/">時計の買取</a>）。切手や古いお札は種類で値段が変わります（<a href="/stamp-coin/">切手・古銭の買取</a>）。売るかどうかは、金額を聞いて、ご家族でゆっくり決めていただけます。'), c30=False, name='遺品整理・出張買取', h1='斑鳩町・法隆寺の遺品整理・生前整理の買取と出張買取',
  title='斑鳩町・法隆寺の遺品整理・生前整理の買取｜出張買取は無料｜買取大吉 法隆寺店',
  desc='奈良県斑鳩町の買取大吉 法隆寺店では、遺品整理や実家の片付けで出てきた貴金属・時計・ブランド品・切手・古銭を査定します。品物が多い方、お店に来るのが大変な方は無料の出張買取もご利用ください。',
