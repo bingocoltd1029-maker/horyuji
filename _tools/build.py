@@ -16,10 +16,19 @@ for _p in _P4+_P1+_P2+_P3:
         _p['img']=f"/img/blog/{_p['slug']}.webp"
     POSTS.append(_p)
 POSTS.sort(key=lambda q:q['date'],reverse=True)
+import re as _re0
+from enrich import EXTRA as _EX
+for _q in POSTS:
+    if _q['slug'] in _EX and _EX[_q['slug']] not in _q['body']:
+        _q['body']=_q['body']+_EX[_q['slug']]
+def _thin(q):
+    # 本文が短いお買取り実績は、内容を足すまで検索に出さない（ページは残す）
+    return q['cat']=='お買取り実績' and len(_re0.sub('<[^>]+>','',q['body']))<450
+THIN={q['slug'] for q in POSTS if _thin(q)}
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 GOLD='#C9A54C'; SITE='https://horyuji.bng.co.jp'
 OPEN=dict(slug='opening',date='2026-11-18',cat='お知らせ',img='/img/store-front.webp',title='斑鳩町・法隆寺の買取店「買取大吉 法隆寺店」のご案内')
-def page(title,desc,canon,body,ld='',ogtype='article'):
+def page(title,desc,canon,body,ld='',ogtype='article',robots=''):
     return f'''<!doctype html>
 <html lang="ja">
 <head>
@@ -27,7 +36,7 @@ def page(title,desc,canon,body,ld='',ogtype='article'):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title>
 <meta name="description" content="{desc}">
-<link rel="canonical" href="{canon}">
+<link rel="canonical" href="{canon}">{robots}
 <meta property="og:type" content="{ogtype}">
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
@@ -108,7 +117,7 @@ for p in POSTS:
 {STORECARD}'''
     ld=json.dumps({"@context":"https://schema.org","@type":"BlogPosting","headline":p['title'],"description":p['desc'],"datePublished":d,"dateModified":d,"image":SITE+p['img'].replace('.webp','.jpg'),"author":{"@type":"Person","name":"吉原 涼"},"publisher":{"@type":"Organization","name":"買取大吉 法隆寺店","logo":{"@type":"ImageObject","url":SITE+"/logo.png"}},"mainEntityOfPage":f"{SITE}/blog/{p['slug']}/"},ensure_ascii=False)
     os.makedirs(f"{ROOT}/blog/{p['slug']}",exist_ok=True)
-    open(f"{ROOT}/blog/{p['slug']}/index.html",'w',encoding='utf-8').write(page(p['title']+'｜買取大吉 法隆寺店',p['desc'],f"{SITE}/blog/{p['slug']}/",body,f'<script type="application/ld+json">{ld}</script>'))
+    open(f"{ROOT}/blog/{p['slug']}/index.html",'w',encoding='utf-8').write(page(p['title']+'｜買取大吉 法隆寺店',p['desc'],f"{SITE}/blog/{p['slug']}/",body,f'<script type="application/ld+json">{ld}</script>',robots=('\n<meta name="robots" content="noindex,follow">' if p['slug'] in THIN else '')))
 allp=POSTS+[OPEN]
 items=''.join(f'''<a href="/blog/{q['slug']}/" data-k="{'results' if q['cat']=='お買取り実績' else 'column'}" class="card" style="display:flex;align-items:center;gap:14px;text-decoration:none;color:#1A1A1A;padding:10px;margin-bottom:10px">
 <img src="{q['img']}" alt="" width="1400" height="1050" loading="lazy" style="flex:0 0 112px;width:112px;height:84px;object-fit:cover;border-radius:6px">
@@ -287,6 +296,6 @@ for c in CATS:
     ld='<script type="application/ld+json">'+json.dumps(faqld,ensure_ascii=False)+'</script><script type="application/ld+json">'+json.dumps(bc,ensure_ascii=False)+'</script>'
     os.makedirs(f"{ROOT}/{c['slug']}",exist_ok=True)
     open(f"{ROOT}/{c['slug']}/index.html",'w',encoding='utf-8').write(page(c['title'],c['desc'],f"{SITE}/{c['slug']}/",b,ld,ogtype='website'))
-urls=[('/',today),('/price/',today)]+[(f"/{c['slug']}/",today) for c in CATS]+[('/blog/',today)]+[(f"/blog/{q['slug']}/",q['date']) for q in allp]
+urls=[('/',today),('/price/',today)]+[(f"/{c['slug']}/",today) for c in CATS]+[('/blog/',today)]+[(f"/blog/{q['slug']}/",q['date']) for q in allp if q['slug'] not in THIN]
 open(f'{ROOT}/sitemap.xml','w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'<url><loc>{SITE}{u}</loc><lastmod>{d}</lastmod></url>\n' for u,d in urls)+'</urlset>\n')
 print('built',len(POSTS),'posts')
