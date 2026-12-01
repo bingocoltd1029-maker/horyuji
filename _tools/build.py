@@ -89,7 +89,7 @@ for _c in _C:
 def catlink(p):
     c=_REV.get(p['slug'])
     return f'<p style="margin:24px 0 0"><a class="btn" href="/{c["slug"]}/" style="background:#232C7A;color:#fff">斑鳩町の{c["name"]}の買取について見る →</a></p>' if c else ''
-today=datetime.date.today().isoformat()
+today=_today
 for p in POSTS:
     p.setdefault('date','2026-11-18')
     d=p['date']

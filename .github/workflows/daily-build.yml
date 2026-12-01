@@ -4,6 +4,8 @@ on:
   schedule:
     - cron: '0 21 * * *'
   workflow_dispatch:
+  push:
+    paths: ['_tools/indexnow.py']
 permissions:
   contents: write
 jobs:
@@ -20,3 +22,7 @@ jobs:
           git config user.email "actions@github.com"
           git add -A
           git diff --cached --quiet || (git commit -m "毎朝の自動ビルド（予約記事の公開）" && git push)
+      - name: IndexNow（Bingなどに新しいページを知らせる）
+        run: |
+          sleep 90
+          python3 _tools/indexnow.py
