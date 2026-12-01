@@ -25,4 +25,4 @@ jobs:
       - name: IndexNow（Bingなどに新しいページを知らせる）
         run: |
           sleep 90
-          python3 _tools/indexnow.py
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then python3 _tools/indexnow.py all; else python3 _tools/indexnow.py; fi
