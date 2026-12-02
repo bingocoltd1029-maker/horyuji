@@ -40,9 +40,9 @@ GitHub Pages で公開。main に push すると1〜2分で https://horyuji.bng.
 - ロゴの形・色・文字は変えない
 - 文体：50〜70代女性向けに、やさしく短い文で
 
-## AIチーム（.claude/agents/ の10人）
+## AIチーム（.claude/agents/ の11人）
 Claude Code で「〇〇係に頼んで」と言うと、その係が動く。
 - chousa（調査）→ writer（ライター）→ checker（チェック、80点未満は書き直し）の順でリレーする
 - seo（SEO）／honbu-blog（本部店長ブログ、AIOSEO86点以上）／meo（Googleマップ）
-- suuji（数字・週次レポート）／sns（LINE・Instagram）／eigyou（法人営業、送信はしない）／design（LPの見た目・速度）
+- suuji（数字・週次レポート）／sns（LINE・Instagram）／eigyou（法人営業、送信はしない）／design（LPの見た目・速度）／keiri（経理。BINGO 経営管理シートを読む）
 - 外に出るもの（投稿・配信・メール送信・申し込み）は、りょうさんのOKをもらってから
