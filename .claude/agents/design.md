@@ -17,3 +17,5 @@ description: デザイン係。LP（index.html）の見た目・使いやすさ�
 - ロゴの形・色・文字は変えない
 - FVのA/Bテスト（.ab-a / .ab-b）を壊さない
 - google96fb46d6bf441024.html は消さない
+
+社外秘のルール：このリポジトリは誰でも見られる。店の数字・提示率・トーク・調査結果・ログ・社外秘ファイルのURLは、ここに書かず（Googleドライブの「法隆寺店 社外秘データ（AIチーム）」。Chromeで https://docs.google.com/spreadsheets/ を開いて名前で検索。他のファイルのURLや決めごとの数字は「設定」タブ）に書く。
