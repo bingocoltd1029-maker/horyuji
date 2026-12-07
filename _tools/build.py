@@ -277,8 +277,8 @@ for c in CATS:
 <p>{c['more'][1]}</p>
 <h2>査定で見るところ</h2>
 <div class="pts">{''.join(f'<div><b>{t}</b>{d}</div>' for t,d in c['points'])}</div>
-{f'<h2>法隆寺店のお買取り実績</h2><p class="meta" style="margin:0 0 10px">当店で実際にお買取りした品物です（写真は背景や明るさを調整しています）。</p><div class="rs">{rhtml}</div>' if rs else ''}
-{f'<h2>買取参考価格（全国の買取大吉の例）</h2><p class="meta" style="margin:0 0 10px">買取大吉 公式サイト掲載の参考価格・写真（{PRICE_DATE}時点）。法隆寺店の買取金額を保証するものではありません。状態・付属品・その日の相場で変わります。</p><div class="pg2">{phtml}</div><p style="margin:10px 0 0"><a href="/price/">参考価格をもっと見る（{len(rows)}点）→</a></p>' if prs else ''}
+{f'<h2>法隆寺店のお買取り実績</h2><p class="meta" style="margin:0 0 10px">当店で実際にお買取りした品物です。</p><div class="rs">{rhtml}</div>' if rs else ''}
+{f'<h2>買取参考価格（全国の買取大吉の例）</h2><p class="meta" style="margin:0 0 10px">買取大吉 公式サイト掲載の参考価格・写真（{PRICE_DATE}時点）。状態・付属品・その日の相場で変わります。</p><div class="pg2">{phtml}</div><p style="margin:10px 0 0"><a href="/price/">参考価格をもっと見る（{len(rows)}点）→</a></p>' if prs else ''}
 <h2>よくあるご質問</h2>
 {''.join(f'<details class="fq"><summary>Q. {q}</summary><p style="margin:10px 0 0">A. {a}</p></details>' for q,a in c['faq'])}
 <details class="fq"><summary>Q. 何を持って行けばいいですか？</summary><p style="margin:10px 0 0">A. お品物と、運転免許証やマイナンバーカードなどの本人確認書類をお持ちください。</p></details>
