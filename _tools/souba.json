@@ -1,0 +1,17 @@
+[
+ {
+  "date": "2026-12-05",
+  "gold": {
+   "retail": 21837,
+   "retail_diff": 391,
+   "buy": 21288,
+   "buy_diff": 198
+  },
+  "pt": {
+   "retail": 8108,
+   "retail_diff": 158,
+   "buy": 7559,
+   "buy_diff": 31
+  }
+ }
+]

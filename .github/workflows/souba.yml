@@ -1,0 +1,22 @@
+name: souba
+# 毎朝9:45（日本時間・月〜土）に田中貴金属の金・プラチナの相場を読み、LPの帯と目安を書き換える
+on:
+  schedule:
+    - cron: '45 0 * * 1-6'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  souba:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python3 _tools/souba.py
+      - run: |
+          git config user.name "daily-souba"
+          git config user.email "actions@github.com"
+          git add -A
+          git diff --cached --quiet || (git commit -m "毎朝の相場（金・プラチナ）をLPに反映" && git pull --rebase && git push)
