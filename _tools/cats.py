@@ -29,7 +29,7 @@ dict(slug='brand', more=('バッグを持ってくる前に','バッグは、拭
  results=['kaitori-hermes-birkin-orange','kaitori-hermes-kelly-gray','kaitori-hermes-evelyne-tpm','kaitori-chanel-mini-matelasse','kaitori-chanel-22-purple','kaitori-chanel-gst','kaitori-chanel-mini-tophandle','kaitori-lv-neverfull','kaitori-lv-onthego-escale','kaitori-dior-trotter-bag','kaitori-coach-signature-bag','kaitori-lv-long-wallet'],
  price=['バッグ','財布・小物'], cols=['brand-bag-kabi-yogore','brand-bag-tips','hermes-kaitori','louis-vuitton-furui','chanel-kaitori','gucci-kaitori','prada-kaitori','coach-kaitori','celine-kaitori','dior-kaitori','loewe-kaitori','saint-laurent','burberry-kaitori','brand-saifu-boroboro','brand-scarf','hozonbukuro-hako','nisemono-fuan','brand-fuku']),
 dict(slug='watch', pricefirst=['ロレックス','オメガ'], more=('動かない時計は、修理に出す前に','電池切れや故障で止まった時計も、そのままお持ちください。修理代のほうが高くつくことがあります。ロレックスやオメガなどの機械式時計は、動かなくてもモデルで値段がつくことがあります。金やプラチナのケースの時計は、素材としての価値も見ます。保証書・箱・余ったコマ（ベルトの部品）があれば一緒にどうぞ。ご家族の古い時計なら、<a href="/ihin/">遺品整理・生前整理</a>のページも参考にしてください。'), c30=True, name='時計', h1='斑鳩町・法隆寺の腕時計の買取',
- title='斑鳩町・法隆寺の時計買取｜ロレックス・オメガ・古い時計も無料査定｜買取大吉 法隆寺店',
+ title='法隆寺駅・斑鳩町の時計買取｜ロレックス・オメガ・古い時計も無料査定｜買取大吉 法隆寺店',
  desc='奈良県斑鳩町で腕時計を売るなら買取大吉 法隆寺店へ。ロレックス・オメガ・カルティエ・グランドセイコーなど、古い時計や動かない時計も、時計の売買をしてきた店長が無料で査定します。王寺町方面からもどうぞ。法隆寺駅徒歩7分・無料駐車場。',
  lead='引き出しの中の動かない時計や、ご家族が使っていた古い時計。修理に出す前に、そのままの状態で一度お持ちください。',
  items=['ロレックス、オメガ、カルティエ、タグ・ホイヤー、ブルガリなど','金・プラチナでできた時計（ケースやベルトが金の物）','動かない時計、電池切れ、ベルトが切れた時計','箱や保証書がない時計'],

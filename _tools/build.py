@@ -215,7 +215,7 @@ L=f"""<!-- AUTO:LATEST -->
 <div class="lt-col"><h3 class="lt-h">法隆寺店のお買取り実績</h3>{''.join(row(q,'お買取り実績') for q in res[:6])}<a class="lt-more" href="/blog/#results">実績をもっと見る（全{len(res)}件）</a></div>
 <div id="blog" class="lt-col"><h3 class="lt-h">店長ブログ</h3>{''.join(row(q,q['cat']) for q in col[:6])}<a class="lt-more" href="/blog/#column">ブログをもっと見る（全{len(col)+1}件）</a></div>
 </div>
-<p style="margin: 0; font-size: 13px; color: #5E6272; text-align: center">※実績の写真は背景や明るさを調整しています。</p>
+
 </div>
 </section>
 <!-- /AUTO:LATEST -->"""
