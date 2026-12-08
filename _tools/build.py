@@ -255,6 +255,25 @@ details.fq summary{font-weight:700;cursor:pointer;font-size:17px}
 </style>"""
 def cta2(c30=True):
     return f'<div class="cta2"><a href="tel:0677776590" style="background:#232C7A;color:#fff">電話で来店予約する<small>「WEBを見た」で買取金額30%UP（最大1万円）</small></a><a href="https://line.me/R/ti/p/CZCmVd4SQf" style="background:#fff;color:#06A046;border:2px solid #06C755">LINEで予約・相談<small>写真を送ってご相談もできます</small></a></div>'
+# 金のページに、その日の相場（_tools/souba.json の最新。毎朝 souba.py が更新）を出す
+def soubabox():
+    import json, datetime
+    try:
+        p=json.load(open(os.path.join(os.path.dirname(__file__),'souba.json'),encoding='utf-8'))[-1]
+    except Exception:
+        return ''
+    d=datetime.date.fromisoformat(p['date']); g=p['gold']; pt=p['pt']; df=g['buy_diff']
+    arr=f'前日より ▲{df:,}円' if df>0 else (f'前日より ▼{-df:,}円' if df<0 else '前日と同じ')
+    col='#9E1B1B' if df>0 else ('#1E3A8A' if df<0 else '#3D4150')
+    ex=[('切れたK18のネックレス（5g）',g['buy']*.75*5),('K18の指輪（3g）',g['buy']*.75*3),('Pt900の指輪（4g）',pt['buy']*.9*4),('K24の小判・メダル（10g）',g['buy']*10)]
+    li=''.join(f'<li style="display:flex;justify-content:space-between;gap:8px;border-bottom:1px dashed #E3DCC8;padding:4px 0"><span>{n}</span><b style="color:#C8102E;white-space:nowrap">約{int(v//1000)*1000:,}円</b></li>' for n,v in ex)
+    wd='月火水木金土日'[d.weekday()]
+    return (f'<a href="tel:0677776590" style="display:block;background:{col};color:#fff;border-radius:12px;padding:14px 18px;text-decoration:none;margin:0 0 12px">'
+            f'<b style="font-size:19px">{d.month}月{d.day}日（{wd}）の金の相場　1g {g["buy"]:,}円</b><br><span style="font-size:15px">{arr}｜金は毎日動きます。今日の相場でお見積もりします　今日の金額を電話で聞く →</span><br>'
+            f'<span style="font-size:11px;opacity:.85">田中貴金属工業の金の店頭買取価格（税込）{d.month}/{d.day} 9:30発表</span></a>'
+            f'<div style="background:#fff;border:2px solid #C9A54C;border-radius:12px;padding:14px 18px;margin:0 0 18px"><p style="margin:0 0 6px;font-weight:800;color:#232C7A">今日の相場で計算した目安</p><ul style="list-style:none;margin:0;padding:0">{li}</ul>'
+            f'<p style="margin:8px 0 0;font-size:12px;color:#5E6272">※その日の地金の相場から計算した目安です。お店の買取額は、重さ・純度・石・加工の具合で変わります。</p></div>')
+SOUBA=soubabox()
 for c in CATS:
     rs=[BYSLUG[s] for s in c['results'] if s in BYSLUG]
     rhtml=''.join(f'<a href="/blog/{q["slug"]}/"><img src="{q["img"]}" alt="{q.get("alt","")}" width="1400" height="1050" loading="lazy"><span>{q["title"].split("｜")[0].replace("をお買取りしました","")}</span></a>' for q in rs)
@@ -268,6 +287,7 @@ for c in CATS:
 <nav class="meta" aria-label="パンくず"><a href="/">買取大吉 法隆寺店</a> ＞ {c.get('crumb',c['name']+'の買取')}</nav>
 <h1>{c['h1']}</h1>
 <p class="lead">{c['lead']}</p>
+{SOUBA if c['slug']=='gold' else ''}
 <p style="margin:-6px 0 14px;font-weight:700;color:#232C7A">査定だけでも大歓迎です。金額を聞いてから、売るかどうかお決めいただけます。</p>
 <p class="meta" style="margin:-8px 0 0">査定無料・予約不要・半個室・無料駐車場10台以上・年中無休 10:00〜19:00（最終受付19:00）</p>
 {cta2(c['c30'])}

@@ -15,8 +15,9 @@ jobs:
         with:
           python-version: '3.12'
       - run: python3 _tools/souba.py
+      - run: python3 _tools/build.py
       - run: |
           git config user.name "daily-souba"
           git config user.email "actions@github.com"
           git add -A
-          git diff --cached --quiet || (git commit -m "毎朝の相場（金・プラチナ）をLPに反映" && git pull --rebase && git push)
+          git diff --cached --quiet || (git commit -m "毎朝の相場（金・プラチナ）をLPと金のページに反映" && git pull --rebase && git push)
