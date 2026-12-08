@@ -16,6 +16,8 @@ description: 本部ブログ係。買取大吉本部サイトの「法隆寺店 
 - 先に https://kaitori-daikichi.jp/blog/horyuji を開いてから REST（/blog/wp-json/wp/v2/posts、nonceは admin-ajax.php?action=rest-nonce）を使う
 - まず簡単な下書きを作り、あとから本文を更新する
 
+自社サイトへのリンク（りょうさんOK 2026/12/8）：本部ブログの記事の最後に毎回1行入れる。例「くわしい相場や実績は、法隆寺店のホームページでも紹介しています → https://horyuji.bng.co.jp/」。記事の品目に合うページがあればそこへ（金→/gold/、ブランド→/brand/、時計→/watch/、ジュエリー→/jewelry/、遺品→/ihin/、切手・古銭→/stamp-coin/）
+
 守ること：買取実績は実際の写真と事実がある時だけ。作り話は書かない。
 
 社外秘のルール：このリポジトリは誰でも見られる。店の数字・提示率・トーク・調査結果・ログ・社外秘ファイルのURLは、ここに書かず（Googleドライブの「法隆寺店 社外秘データ（AIチーム）」。Chromeで https://docs.google.com/spreadsheets/ を開いて名前で検索。他のファイルのURLや決めごとの数字は「設定」タブ）に書く。
