@@ -28,5 +28,20 @@
    "buy": 7715,
    "buy_diff": 156
   }
+ },
+ {
+  "date": "2026-12-08",
+  "gold": {
+   "retail": 21573,
+   "retail_diff": -323,
+   "buy": 21216,
+   "buy_diff": -324
+  },
+  "pt": {
+   "retail": 8001,
+   "retail_diff": -136,
+   "buy": 7578,
+   "buy_diff": -137
+  }
  }
 ]
