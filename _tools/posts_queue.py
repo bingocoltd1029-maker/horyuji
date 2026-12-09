@@ -1,6 +1,7 @@
 # 予約記事に日付をつける（build.py が今日までの分だけ公開する）
 # ・12/8までは11/27から1日1本で出した（日付はそのまま）
-# ・12/9からは1日4本（りょうさんの依頼 12/8）。残りの予約記事と「おうちのお宝さがし」（queue5_*.py）を交互に並べる
+# ・12/9は1日4本（りょうさんの依頼 12/8）
+# ・12/10からは実績優先（りょうさんの判断C 12/9）：予約記事1日1本＋お宝さがし2日に1本
 # ・年末年始の記事は12/22に出す
 import datetime, importlib
 from queue1 import Q as Q1
@@ -35,5 +36,18 @@ for i in range(max(len(_rest),len(_q5))):
     if i<len(_rest): _mix.append(_rest[i])
 
 POSTS=list(_old)
-for i,q in enumerate(_mix):
-    q=dict(q); q['date']=(FAST+datetime.timedelta(days=i//PER_DAY)).isoformat(); POSTS.append(q)
+# 12/9は1日4本で出した分（日付はそのまま）
+_done=_mix[:PER_DAY]
+for q in _done:
+    q=dict(q); q['date']=FAST.isoformat(); POSTS.append(q)
+
+# 12/10からはりょうさんの判断「C」（12/9）：実物の写真がある買取実績（posts.py に手で足す）を優先し、
+# 予約記事は1日1本、お宝さがしは2日に1本、その合間に出す
+SLOW=FAST+datetime.timedelta(days=1)
+_done_slugs={q['slug'] for q in _done}
+_r=[q for q in _rest if q['slug'] not in _done_slugs]
+_o=[q for q in _q5 if q['slug'] not in _done_slugs]
+for i,q in enumerate(_r):
+    q=dict(q); q['date']=(SLOW+datetime.timedelta(days=i)).isoformat(); POSTS.append(q)
+for i,q in enumerate(_o):
+    q=dict(q); q['date']=(SLOW+datetime.timedelta(days=i*2)).isoformat(); POSTS.append(q)
